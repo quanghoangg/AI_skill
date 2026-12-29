@@ -10,6 +10,7 @@ Portable global configuration bundle (skills, rules, and lifecycle hooks) for **
   - `code-simplifier` — Refactoring for human readability while strictly preserving behavior
   - `codebase-design` — Deep module & clean seam/HAL architecture design principles
   - `graphify` — Local codebase knowledge-graph workflow (`graphify-out/`)
+  - `karpathy-guidelines` — Behavioral coding guidelines (Think Before Coding, Simplicity First, Surgical Changes, Goal-Driven Execution) with before/after reference examples
   - `systematic-debugging` — Root-cause-first debugging methodology
 - **Rules (`rules/`)**
   - `karpathy-clean-code.md` — Balanced clean-code and embedded/RTL readability guidelines

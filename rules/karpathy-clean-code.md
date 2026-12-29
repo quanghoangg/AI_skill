@@ -7,7 +7,7 @@ description: >-
 
 # Karpathy & Human-Readable Code Guidelines
 
-Adapted from [`forrestchang/andrej-karpathy-skills`](https://github.com/forrestchang/andrej-karpathy-skills) (MIT License) with balanced readability rules for humans.
+Adapted from [`multica-ai/andrej-karpathy-skills`](https://github.com/multica-ai/andrej-karpathy-skills) (formerly `forrestchang/andrej-karpathy-skills`, MIT License) with balanced readability rules for humans.
 
 **Tradeoff:** Bias toward clarity and caution over cleverness or speed. For trivial one-line edits, use judgment.
 
@@ -17,7 +17,7 @@ Adapted from [`forrestchang/andrej-karpathy-skills`](https://github.com/forrestc
 
 - State assumptions explicitly before implementing. If uncertain, ask.
 - If multiple valid interpretations exist, present them briefly instead of picking silently.
-- If a simpler approach exists, suggest it.
+- If a simpler approach exists, say so. Push back when warranted.
 - If something is unclear, stop, name what is ambiguous, and ask.
 
 ## 2. Simplicity First
@@ -29,19 +29,33 @@ Adapted from [`forrestchang/andrej-karpathy-skills`](https://github.com/forrestc
 - No defensive error handling for impossible internal scenarios.
 - If 200 lines can cleanly be 50 lines without losing clarity, write the 50 lines.
 
+Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
+
 ## 3. Surgical Changes
 
 **Touch only what you must. Clean up only your own mess.**
 
 - Do not "improve" or reformat unrelated code, comments, or files unless explicitly asked (or when running `/code-simplifier`).
+- Do not refactor things that aren't broken.
 - Match existing project conventions and naming style.
 - Remove imports, variables, or helpers that YOUR edits made unused; mention pre-existing dead code instead of silently deleting it.
+
+The test: Every changed line should trace directly to the user's request.
 
 ## 4. Goal-Driven Execution
 
 **Define verifiable success criteria. Loop until verified.**
 
-- Convert vague tasks into checkable goals (e.g., reproduce bug with a test → fix → confirm test passes; refactor → confirm build & tests pass before and after).
+- Transform tasks into verifiable goals:
+  - "Add validation" → "Write tests for invalid inputs, then make them pass"
+  - "Fix the bug" → "Write a test that reproduces it, then make it pass"
+  - "Refactor X" → "Ensure tests pass before and after"
+- For multi-step tasks, state a brief plan:
+  ```text
+  1. [Step] → verify: [check]
+  2. [Step] → verify: [check]
+  ```
+- Strong success criteria let you loop independently; weak criteria ("make it work") require constant clarification.
 - Never declare a change complete without running the relevant build/lint/test checks.
 
 ## 5. Human-Readable Code (Balanced)
